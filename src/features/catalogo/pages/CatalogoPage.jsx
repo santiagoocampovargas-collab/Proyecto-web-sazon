@@ -153,6 +153,7 @@ function CatalogoPage() {
   const [mostrarFormPresentacion, setMostrarFormPresentacion] = useState(false)
   // ===== G1-PRE · Presentaciones · fin (estado) =====
 
+  // ===== G1-BUS · Buscador, Filtros Combinados y Paginación (HU 5.1 / 5.2 / 5.3) · inicio =====
   const [presentacionSeleccionada, setPresentacionSeleccionada] = useState('')
 
   const obtenerOpcionesPresentaciones = () => {
@@ -312,6 +313,7 @@ function CatalogoPage() {
       Boolean(presentacionSeleccionada)) &&
     productosFiltrados.length === 0
   const catalogoVacio = !hayFiltrosActivos && (!productos || productos.length === 0)
+  // ===== G1-BUS · Buscador, Filtros Combinados y Paginación · fin =====
 
   const botonAgregarPresentacion = (
     <button
@@ -333,88 +335,7 @@ function CatalogoPage() {
         </p>
       </header>
 
-      {/* ===== G1-PRO · CRUD Producto · inicio (vista) ===== */}
-      <ProductForm
-        marcas={marcas}
-        categorias={categorias}
-        onCrearProducto={agregarProducto}
-        productoAEditar={productoEditando}
-        onActualizarProducto={editarProducto}
-        onCancelarEdicion={() => setProductoEditando(null)}
-        accionSecundaria={botonAgregarPresentacion}
-      />
-      {/* ===== G1-PRO · CRUD Producto · fin (vista) ===== */}
-
-      <div className={styles.filtrosSuperioresGrid}>
-        {/* ===== G1-MAR · Marca · inicio (vista) ===== */}
-        <MarcaFiltro
-          marcas={marcas}
-          marcaSeleccionada={marcaSeleccionada}
-          onSeleccionarMarca={setMarcaSeleccionada}
-          cargando={cargandoMarcas}
-          error={errorMarcas}
-          onCrearMarca={crearMarca}
-          siguienteId={siguienteIdMarca}
-          creando={creandoMarca}
-        />
-        {/* ===== G1-MAR · Marca · fin (vista) ===== */}
-
-        {/* ===== G1-CAT · Categorías · inicio (vista) ===== */}
-        <CategoriaList
-          categorias={categorias}
-          isLoading={isLoadingCategorias}
-          error={errorCategorias}
-          isEmpty={isEmptyCategorias}
-          onCrearCategoria={crearCategoria}
-          siguienteId={siguienteIdCategoria}
-          isCreating={isCreatingCategoria}
-          categoriaSeleccionadaId={categoriaSeleccionadaId}
-          categoriaDetalle={categoriaDetalle}
-          isLoadingDetalle={isLoadingDetalleCategoria}
-          errorDetalle={errorDetalleCategoria}
-          onSeleccionarCategoria={consultarCategoriaPorId}
-          onCerrarDetalle={limpiarDetalleCategoria}
-        />
-        {/* ===== G1-CAT · Categorías · fin (vista) ===== */}
-      </div>
-
-      <form
-        className={`catalogo-filtro-panel ${styles.filtroPanel}`}
-        aria-label="Filtro por presentación del catálogo"
-        onSubmit={(e) => e.preventDefault()}
-      >
-        <div className={styles.filtroControlesRow}>
-          <div className={styles.filtroCampo}>
-            <label htmlFor="filtro-presentacion-select" className={styles.filtroLabel}>
-              Presentación
-            </label>
-            <select
-              id="filtro-presentacion-select"
-              className={styles.filtroSelect}
-              value={presentacionSeleccionada}
-              onChange={(e) => setPresentacionSeleccionada(e.target.value)}
-            >
-              <option value="">Todas las presentaciones</option>
-              {opcionesPresentaciones.map((pres) => (
-                <option key={pres} value={pres}>
-                  {pres}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {hayFiltrosActivos ? (
-            <button
-              type="button"
-              className={styles.btnLimpiarFiltros}
-              onClick={limpiarTodosLosFiltros}
-            >
-              Limpiar filtros
-            </button>
-          ) : null}
-        </div>
-      </form>
-
+      {/* 1. Vitrina de Productos y Paginación (primero en pantalla) */}
       {isLoading ? (
         <article className={styles.statusCard} role="status">
           Cargando productos del catálogo...
@@ -513,7 +434,91 @@ function CatalogoPage() {
         </>
       ) : null}
 
+      {/* 2. Formulario de Productos + Filtros de Marca y Categoría */}
+      {/* ===== G1-PRO · CRUD Producto · inicio (vista) ===== */}
+      <ProductForm
+        marcas={marcas}
+        categorias={categorias}
+        onCrearProducto={agregarProducto}
+        productoAEditar={productoEditando}
+        onActualizarProducto={editarProducto}
+        onCancelarEdicion={() => setProductoEditando(null)}
+        accionSecundaria={botonAgregarPresentacion}
+      />
+      {/* ===== G1-PRO · CRUD Producto · fin (vista) ===== */}
+
+      <div className={styles.filtrosSuperioresGrid}>
+        {/* ===== G1-MAR · Marca · inicio (vista) ===== */}
+        <MarcaFiltro
+          marcas={marcas}
+          marcaSeleccionada={marcaSeleccionada}
+          onSeleccionarMarca={setMarcaSeleccionada}
+          cargando={cargandoMarcas}
+          error={errorMarcas}
+          onCrearMarca={crearMarca}
+          siguienteId={siguienteIdMarca}
+          creando={creandoMarca}
+        />
+        {/* ===== G1-MAR · Marca · fin (vista) ===== */}
+
+        {/* ===== G1-CAT · Categorías · inicio (vista) ===== */}
+        <CategoriaList
+          categorias={categorias}
+          isLoading={isLoadingCategorias}
+          error={errorCategorias}
+          isEmpty={isEmptyCategorias}
+          onCrearCategoria={crearCategoria}
+          siguienteId={siguienteIdCategoria}
+          isCreating={isCreatingCategoria}
+          categoriaSeleccionadaId={categoriaSeleccionadaId}
+          categoriaDetalle={categoriaDetalle}
+          isLoadingDetalle={isLoadingDetalleCategoria}
+          errorDetalle={errorDetalleCategoria}
+          onSeleccionarCategoria={consultarCategoriaPorId}
+          onCerrarDetalle={limpiarDetalleCategoria}
+        />
+        {/* ===== G1-CAT · Categorías · fin (vista) ===== */}
+      </div>
+
+      {/* 3. Filtro de Presentación justo encima de la Tabla de Presentaciones */}
       {/* ===== G1-PRE · Presentaciones · inicio (vista) ===== */}
+      <form
+        className={`catalogo-filtro-panel ${styles.filtroPanel}`}
+        aria-label="Filtro por presentación del catálogo"
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <div className={styles.filtroControlesRow}>
+          <div className={styles.filtroCampo}>
+            <label htmlFor="filtro-presentacion-select" className={styles.filtroLabel}>
+              Filtrar por presentación
+            </label>
+            <select
+              id="filtro-presentacion-select"
+              className={styles.filtroSelect}
+              value={presentacionSeleccionada}
+              onChange={(e) => setPresentacionSeleccionada(e.target.value)}
+            >
+              <option value="">Todas las presentaciones</option>
+              {opcionesPresentaciones.map((pres) => (
+                <option key={pres} value={pres}>
+                  {pres}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {hayFiltrosActivos ? (
+            <button
+              type="button"
+              className={styles.btnLimpiarFiltros}
+              onClick={limpiarTodosLosFiltros}
+            >
+              Limpiar filtros
+            </button>
+          ) : null}
+        </div>
+      </form>
+
       {mostrarFormPresentacion ? (
         <PresentacionForm onCrearPresentacion={registrarPresentacion} />
       ) : null}
@@ -539,4 +544,3 @@ function CatalogoPage() {
 }
 
 export default CatalogoPage
-
