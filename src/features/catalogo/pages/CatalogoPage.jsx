@@ -1,8 +1,14 @@
 import { useState } from 'react'
 import PresentacionesTabla from '@/features/catalogo/components/PresentacionesTabla'
+// ===== G1-PRE · Presentaciones · inicio (imports) =====
+import PresentacionForm from '@/features/catalogo/components/PresentacionForm'
+import PresentacionEditarForm from '@/features/catalogo/components/PresentacionEditarForm'
+import { usePresentaciones } from '@/features/catalogo/hooks/usePresentaciones'
+// ===== G1-PRE · Presentaciones · fin (imports) =====
 import ProductCard from '@/features/catalogo/components/ProductCard'
 // ===== G1-PRO · CRUD Producto · inicio (imports) =====
 import ProductForm from '@/features/catalogo/components/ProductForm'
+import productFormStyles from '@/features/catalogo/components/ProductForm.module.css'
 // ===== G1-PRO · CRUD Producto · fin (imports) =====
 import { useCatalogo } from '@/features/catalogo/hooks/useCatalogo'
 // ===== G1-CAT · Categorías · inicio (imports) =====
@@ -13,11 +19,6 @@ import { useCategorias } from '@/features/catalogo/hooks/useCategorias'
 import MarcaFiltro from '@/features/catalogo/components/MarcaFiltro'
 import { useMarcas } from '@/features/catalogo/hooks/useMarcas'
 // ===== G1-MAR · Marca · fin (imports) =====
-// ===== G1-PRE · Presentaciones · inicio (imports) =====
-import PresentacionForm from '@/features/catalogo/components/PresentacionForm'
-import PresentacionEditarForm from '@/features/catalogo/components/PresentacionEditarForm'
-import { usePresentaciones } from '@/features/catalogo/hooks/usePresentaciones'
-// ===== G1-PRE · Presentaciones · fin (imports) =====
 import styles from './CatalogoPage.module.css'
 import { useSearch } from '@/core/context/useSearch'
 
@@ -116,6 +117,7 @@ function CatalogoPage() {
     editarPresentacion,
   } = usePresentaciones()
   const [presentacionEditando, setPresentacionEditando] = useState(null)
+  const [mostrarFormPresentacion, setMostrarFormPresentacion] = useState(false)
   // ===== G1-PRE · Presentaciones · fin (estado) =====
 
   const productosFiltrados = productosPorMarca.filter((producto) => {
@@ -147,6 +149,17 @@ function CatalogoPage() {
     !termino && marcaSeleccionada !== null && productosFiltrados.length === 0
   const catalogoVacio = !termino && (!productos || productos.length === 0)
 
+  const botonAgregarPresentacion = (
+    <button
+      type="button"
+      onClick={() => setMostrarFormPresentacion((prev) => !prev)}
+      className={productFormStyles.openBtn}
+      aria-expanded={mostrarFormPresentacion}
+    >
+      {mostrarFormPresentacion ? '✕ Ocultar formulario' : '+ Agregar presentación'}
+    </button>
+  )
+
   return (
     <section className={styles.module} aria-labelledby="catalogo-titulo">
       <header className={styles.header}>
@@ -164,6 +177,7 @@ function CatalogoPage() {
         productoAEditar={productoEditando}
         onActualizarProducto={editarProducto}
         onCancelarEdicion={() => setProductoEditando(null)}
+        accionSecundaria={botonAgregarPresentacion}
       />
       {/* ===== G1-PRO · CRUD Producto · fin (vista) ===== */}
 
@@ -248,6 +262,10 @@ function CatalogoPage() {
       ) : null}
 
       {/* ===== G1-PRE · Presentaciones · inicio (vista) ===== */}
+      {mostrarFormPresentacion ? (
+        <PresentacionForm onCrearPresentacion={registrarPresentacion} />
+      ) : null}
+
       <PresentacionesTabla
         presentaciones={presentaciones}
         isLoading={isLoadingPresentaciones}
@@ -263,8 +281,6 @@ function CatalogoPage() {
         onGuardarPresentacion={editarPresentacion}
         onCancelar={() => setPresentacionEditando(null)}
       />
-
-      <PresentacionForm onCrearPresentacion={registrarPresentacion} />
       {/* ===== G1-PRE · Presentaciones · fin (vista) ===== */}
     </section>
   )

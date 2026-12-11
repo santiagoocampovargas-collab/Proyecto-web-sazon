@@ -18,8 +18,8 @@ const normalizar = (texto = '') =>
     .trim()
 
 /**
- * Formulario desplegable y controlado para el alta y edición de productos Nutresa
- * con validación de tipos HTML5 e integridad referencial de llaves foráneas.
+- Formulario desplegable y controlado para el alta y edición de productos Nutresa
+- con validación de tipos HTML5 e integridad referencial de llaves foráneas.
  */
 function ProductForm({
   marcas = [],
@@ -28,6 +28,7 @@ function ProductForm({
   productoAEditar = null,
   onActualizarProducto,
   onCancelarEdicion,
+  accionSecundaria = null,
 }) {
   const [abierto, setAbierto] = useState(false)
   const [formData, setFormData] = useState(ESTADO_INICIAL)
@@ -192,6 +193,7 @@ function ProductForm({
         <button type="button" className={styles.openBtn} onClick={handleAbrir}>
           + Agregar producto nuevo
         </button>
+        {accionSecundaria}
       </div>
     )
   }
