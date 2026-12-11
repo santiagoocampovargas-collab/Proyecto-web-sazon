@@ -1,3 +1,4 @@
+
 .module {
   display: grid;
   gap: var(--space-lg);
@@ -44,6 +45,119 @@
   color: var(--color-danger);
 }
 
+/* ===== Filtro de Presentación (encima de la tabla) ===== */
+.filtroPanel {
+  margin-bottom: calc(var(--space-md) * -0.5);
+}
+
+.filtroControlesRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 28%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.filtroCampo {
+  display: grid;
+  gap: var(--space-xs);
+  flex: 1 1 260px;
+}
+
+.filtroLabel {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.filtroSelect {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-sm);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 35%, transparent);
+  background-color: var(--color-surface);
+  color: inherit;
+  cursor: pointer;
+}
+
+.filtroSelect:focus-visible {
+  outline: 2px solid #3D8E33;
+  outline-offset: 2px;
+}
+
+.btnLimpiarFiltros {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-danger);
+  background-color: transparent;
+  color: var(--color-danger);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btnLimpiarFiltros:hover {
+  background-color: var(--color-danger);
+  color: #F4F4E8;
+}
+
+/* ===== Paginación de la Vitrina ===== */
+.paginacionNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.paginacionNumeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.paginacionBtn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-sm);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 35%, transparent);
+  background-color: var(--color-surface);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.paginacionBtn:hover:not(:disabled) {
+  border-color: #3D8E33;
+}
+
+.paginacionBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paginacionBtnActivo {
+  background-color: #215B33;
+  border-color: #215B33;
+  color: #F4F4E8;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .btnLimpiarFiltros {
+    width: 100%;
+  }
+}
+
 @media (min-width: 768px) {
   .subtitle {
     font-size: var(--text-base);
@@ -69,3 +183,5 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+
