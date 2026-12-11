@@ -2,6 +2,31 @@
 .module {
   display: grid;
   gap: var(--space-lg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--text-sm, 0.95rem);
+}
+
+
+.module h1,
+.module h2,
+.module h3,
+.module p,
+.module label,
+.module select,
+.module input,
+.module button,
+.module span,
+.module th,
+.module td {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.module label,
+.module select,
+.module input,
+.module button,
+.module p {
+  font-size: var(--text-sm, 0.95rem);
 }
 
 .header {
@@ -9,9 +34,13 @@
   gap: var(--space-xs);
 }
 
+.header h1 {
+  font-size: 1.5rem;
+}
+
 .subtitle {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-sm, 0.95rem);
 }
 
 .filtrosSuperioresGrid {
@@ -45,9 +74,9 @@
   color: var(--color-danger);
 }
 
-/* ===== Filtro de Presentación (encima de la tabla) ===== */
+/* ===== Filtro de Presentación (encima de la vitrina) ===== */
 .filtroPanel {
-  margin-bottom: calc(var(--space-md) * -0.5);
+  margin-bottom: 0;
 }
 
 .filtroControlesRow {
@@ -69,15 +98,11 @@
 }
 
 .filtroLabel {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .filtroSelect {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-sm);
   padding: 0.55rem 0.75rem;
   border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--color-text-muted) 35%, transparent);
@@ -92,8 +117,6 @@
 }
 
 .btnLimpiarFiltros {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-sm);
   font-weight: 600;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-md);
@@ -125,8 +148,6 @@
 }
 
 .paginacionBtn {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-sm);
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--color-text-muted) 35%, transparent);
@@ -152,6 +173,44 @@
   font-weight: 700;
 }
 
+/* ===== Contraste en Modo Oscuro (Marfil sobre Verde Oscuro) ===== */
+:global([data-theme='dark']) .module {
+  color: #F4F4E8;
+}
+
+:global([data-theme='dark']) .subtitle,
+:global([data-theme='dark']) .filtroLabel,
+:global([data-theme='dark']) .statusCard {
+  color: #F4F4E8;
+}
+
+:global([data-theme='dark']) .filtroControlesRow,
+:global([data-theme='dark']) .filtroSelect,
+:global([data-theme='dark']) .paginacionBtn,
+:global([data-theme='dark']) .statusCard {
+  background-color: rgba(17, 70, 34, 0.72);
+  border-color: rgba(244, 244, 232, 0.28);
+  color: #F4F4E8;
+}
+
+:global([data-theme='dark']) .filtroSelect option {
+  background-color: #114622;
+  color: #F4F4E8;
+}
+
+:global([data-theme='dark']) .paginacionBtnActivo {
+  background-color: #3D8E33;
+  border-color: #3D8E33;
+  color: #F4F4E8;
+}
+
+:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta),
+:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta) h2,
+:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta) span,
+:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta) p {
+  color: #F4F4E8;
+}
+
 @media (max-width: 767px) {
   .btnLimpiarFiltros {
     width: 100%;
@@ -159,10 +218,6 @@
 }
 
 @media (min-width: 768px) {
-  .subtitle {
-    font-size: var(--text-base);
-  }
-
   .vitrinaGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -183,5 +238,3 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-
-

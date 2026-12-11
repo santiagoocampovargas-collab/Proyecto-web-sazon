@@ -335,7 +335,62 @@ function CatalogoPage() {
         </p>
       </header>
 
-      {/* 1. Vitrina de Productos y Paginación (primero en pantalla) */}
+      {/* 1. Botones de Agregar Producto y Agregar Presentación encima de la vitrina */}
+      {/* ===== G1-PRO · CRUD Producto · inicio (vista) ===== */}
+      <ProductForm
+        marcas={marcas}
+        categorias={categorias}
+        onCrearProducto={agregarProducto}
+        productoAEditar={productoEditando}
+        onActualizarProducto={editarProducto}
+        onCancelarEdicion={() => setProductoEditando(null)}
+        accionSecundaria={botonAgregarPresentacion}
+      />
+      {/* ===== G1-PRO · CRUD Producto · fin (vista) ===== */}
+
+      {mostrarFormPresentacion ? (
+        <PresentacionForm onCrearPresentacion={registrarPresentacion} />
+      ) : null}
+
+      {/* 2. Filtro por Presentación encima de la vitrina */}
+      <form
+        className={`catalogo-filtro-panel ${styles.filtroPanel}`}
+        aria-label="Filtro por presentación del catálogo"
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <div className={styles.filtroControlesRow}>
+          <div className={styles.filtroCampo}>
+            <label htmlFor="filtro-presentacion-select" className={styles.filtroLabel}>
+              Filtrar por presentación
+            </label>
+            <select
+              id="filtro-presentacion-select"
+              className={styles.filtroSelect}
+              value={presentacionSeleccionada}
+              onChange={(e) => setPresentacionSeleccionada(e.target.value)}
+            >
+              <option value="">Todas las presentaciones</option>
+              {opcionesPresentaciones.map((pres) => (
+                <option key={pres} value={pres}>
+                  {pres}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {hayFiltrosActivos ? (
+            <button
+              type="button"
+              className={styles.btnLimpiarFiltros}
+              onClick={limpiarTodosLosFiltros}
+            >
+              Limpiar filtros
+            </button>
+          ) : null}
+        </div>
+      </form>
+
+      {/* 3. Vitrina de Productos y Paginación */}
       {isLoading ? (
         <article className={styles.statusCard} role="status">
           Cargando productos del catálogo...
@@ -434,19 +489,7 @@ function CatalogoPage() {
         </>
       ) : null}
 
-      {/* 2. Formulario de Productos + Filtros de Marca y Categoría */}
-      {/* ===== G1-PRO · CRUD Producto · inicio (vista) ===== */}
-      <ProductForm
-        marcas={marcas}
-        categorias={categorias}
-        onCrearProducto={agregarProducto}
-        productoAEditar={productoEditando}
-        onActualizarProducto={editarProducto}
-        onCancelarEdicion={() => setProductoEditando(null)}
-        accionSecundaria={botonAgregarPresentacion}
-      />
-      {/* ===== G1-PRO · CRUD Producto · fin (vista) ===== */}
-
+      {/* 4. Filtros de Marca y Categoría */}
       <div className={styles.filtrosSuperioresGrid}>
         {/* ===== G1-MAR · Marca · inicio (vista) ===== */}
         <MarcaFiltro
@@ -480,49 +523,8 @@ function CatalogoPage() {
         {/* ===== G1-CAT · Categorías · fin (vista) ===== */}
       </div>
 
-      {/* 3. Filtro de Presentación justo encima de la Tabla de Presentaciones */}
+      {/* 5. Tabla y edición de Presentaciones */}
       {/* ===== G1-PRE · Presentaciones · inicio (vista) ===== */}
-      <form
-        className={`catalogo-filtro-panel ${styles.filtroPanel}`}
-        aria-label="Filtro por presentación del catálogo"
-        onSubmit={(e) => e.preventDefault()}
-      >
-        <div className={styles.filtroControlesRow}>
-          <div className={styles.filtroCampo}>
-            <label htmlFor="filtro-presentacion-select" className={styles.filtroLabel}>
-              Filtrar por presentación
-            </label>
-            <select
-              id="filtro-presentacion-select"
-              className={styles.filtroSelect}
-              value={presentacionSeleccionada}
-              onChange={(e) => setPresentacionSeleccionada(e.target.value)}
-            >
-              <option value="">Todas las presentaciones</option>
-              {opcionesPresentaciones.map((pres) => (
-                <option key={pres} value={pres}>
-                  {pres}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {hayFiltrosActivos ? (
-            <button
-              type="button"
-              className={styles.btnLimpiarFiltros}
-              onClick={limpiarTodosLosFiltros}
-            >
-              Limpiar filtros
-            </button>
-          ) : null}
-        </div>
-      </form>
-
-      {mostrarFormPresentacion ? (
-        <PresentacionForm onCrearPresentacion={registrarPresentacion} />
-      ) : null}
-
       <PresentacionesTabla
         presentaciones={presentaciones}
         isLoading={isLoadingPresentaciones}
